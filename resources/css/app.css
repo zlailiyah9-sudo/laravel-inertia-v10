@@ -1,0 +1,240 @@
+/* Mengimpor komponen Bootstrap dan menambahkan gaya global aplikasi ruangkata. */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: #d3d3d3;
+}
+
+body:has(.auth-page) {
+    min-width: 0;
+}
+
+.page-shell {
+    padding-top: 5.5rem;
+    padding-bottom: 4rem;
+}
+
+@media (max-width: 575.98px) {
+    .page-shell {
+        padding-top: 4.5rem;
+    }
+}
+
+.auth-page {
+    --auth-bg: #f3f4f6;
+    --auth-border: #e5e7eb;
+    --auth-text: #1f2937;
+    --auth-muted: #6b7280;
+    --auth-accent: #be5277;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    place-items: center;
+    padding: 3rem 1.25rem;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+}
+
+.auth-layout {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 28rem);
+    min-width: 0;
+}
+
+.auth-orbit {
+    display: none;
+}
+
+.auth-card {
+    position: relative;
+    padding: clamp(1.5rem, 6vw, 2rem);
+    border: 1px solid var(--auth-border);
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 .25rem .5rem rgb(0 0 0 / 8%);
+}
+
+.auth-card::before {
+    display: none;
+}
+
+.auth-card h1 {
+    color: var(--auth-text);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.auth-card p.text-secondary,
+.auth-card .text-secondary {
+    color: var(--auth-muted) !important;
+}
+
+.auth-card .form-label {
+    margin-bottom: .5rem;
+    color: #374151;
+    font-size: .88rem;
+}
+
+.auth-card .form-control {
+    min-height: 2.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: .375rem;
+    background-color: #fff;
+    color: #111827;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.auth-card .form-control::placeholder {
+    color: #9ca3af;
+}
+
+.auth-card .form-control:focus {
+    border-color: #9ca3af;
+    background-color: #fff;
+    box-shadow: 0 0 0 .2rem rgb(107 114 128 / 15%);
+    color: #111827;
+}
+
+.auth-card .form-check-input {
+    border-color: #d1d5db;
+    background-color: #fff;
+}
+
+.auth-card .form-check-input:checked {
+    border-color: #1f2937;
+    background-color: #1f2937;
+}
+
+.auth-card .form-check-label {
+    color: var(--auth-muted);
+    font-size: .875rem;
+}
+
+.auth-card a:not(.auth-brand) {
+    color: #4b5563;
+    text-decoration: underline;
+}
+
+.auth-card a:not(.auth-brand):hover {
+    color: #111827;
+}
+
+.auth-card .btn-primary {
+    min-height: 2.5rem;
+    border-color: transparent;
+    border-radius: .375rem;
+    background: #1f2937;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.auth-card .btn-primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: #374151;
+    color: #fff;
+}
+
+.auth-card .btn-primary:focus-visible {
+    box-shadow: 0 0 0 .25rem rgb(107 114 128 / 25%);
+}
+
+.auth-card .btn-primary:disabled {
+    color: #d1d5db;
+}
+
+.auth-card .alert {
+    border-radius: .375rem;
+    font-size: .875rem;
+}
+
+.auth-card .alert-info {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.auth-card .alert-success {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.auth-card .text-danger {
+    color: #dc2626 !important;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 2rem .25rem;
+    color: #1f2937;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.05em;
+    text-decoration: none;
+}
+
+.auth-brand:hover {
+    color: #1f2937;
+}
+
+.auth-brand .brand-mark {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid rgb(190 82 119 / 20%);
+    border-radius: .6rem;
+    background: #be5277;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.auth-brand span:last-child span {
+    color: var(--auth-accent);
+}
+
+.auth-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem .25rem 0;
+    color: #6b7280;
+    font-size: .8rem;
+}
+
+.auth-footer a {
+    color: #4b5563;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: #111827;
+}
+
+@media (max-width: 420px) {
+    .auth-page {
+        padding: 2rem 1rem;
+    }
+
+    .auth-brand {
+        margin-bottom: 1.5rem;
+    }
+
+    .auth-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .5rem;
+        padding-top: 1rem;
+    }
+}
